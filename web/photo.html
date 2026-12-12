@@ -1,109 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>我的相册 - 曾子墨的个人主页</title>
-        <style>
-            body { 
-                margin: 0;
-                padding: 0; 
-                font-family: "微软雅黑", Arial, sans-serif;
-                background-color: #f9f9f9;
-            }
-            .top-nav {
-                background-color: #0066cc;
-                padding: 15px;
-                text-align: center;
-            }
-            .top-nav a {
-                color: white;
-                text-decoration: none;
-                margin: 0 10px;
-                font-size: 16px;
-            }
-            .top-nav a:hover {
-                color: #ffcc00;
-            }
-            .content {
-                width: 90%;
-                max-width: 1000px;
-                margin: 30px auto;
-                padding: 20px;
-                background-color: white;
-                border-radius: 8px;
-                box-shadow: 0 0 10px #ddd;
-            }
-            h1 {
-                text-align: center;
-                color: #0066cc
-            }
-            p {
-                line-height: 1.8;
-                color:#333;
-                text-align: center;
-                font-size:16px;
-            }
-            .photo-container {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 15px;
-                margin-top: 20px;
-            }
-            .photo-container img {
-                width: 200px;
-                height: 200px;
-                object-fit: cover;
-                transition: transform 0.3s;
-                border: 2px solid #ddd;
-                border-radius: 5px;
-            }
-            .photo-container img:hover {
-                transform: scale(1.05);
-                border-color: #0066cc;
-            }
-            footer {
-                text-align: center;
-                padding: 20px;
-                background-color: #0066cc;
-                color: white;
-                margin-top: 50px;
-            }
-        </style>
-    </head>
-    <body>
-        <div class="top-nav">
-            <a href="../index.html">返回首页</a>
-            <a href="about.html">关于我</a>
-            <a href="hobby.html">我的爱好</a>   
-            <a href="photo.html">我的相册</a>
-            <a href="myessay.html">我的随笔</a>
-            <a href="contact.html">联系我</a>
-        </div>
-        <div class="content">
-            <h1>我的相册</h1>
-            <p>欢迎来到我的相册！这里展示了一些我生活中的精彩瞬间：</p>
-            <div class="photo-container">
-                <img src="../image/avatar.jpg" width="200" alt="我的头像">
-                <img src="../image/sunshine.jpg" width="200" alt="公园">
-                <img src="../image/barbecue.jpg" width="200" alt="烧烤">
-                <img src="../image/copperpan.jpg" width="200" alt="铜锅">
-                <img src="../image/crab.jpg" width="200" alt="大闸蟹">
-                <img src="../image/dessert.jpg" width="200" alt="甜点">
-                <img src="../image/Dominant.jpg" width="200" alt="达美乐">
-                <img src="../image/ginkgoleaf.jpg" width="200" alt="银杏林">
-                <img src="../image/love1.jpg" width="200" alt="爱人1">
-                <img src="../image/love2.jpg" width="200" alt="爱人2">
-                <img src="../image/love3.jpg" width="200" alt="爱人3">
-                <img src="../image/Mstand.jpg" width="200" alt="Mstand咖啡">
-                <img src="../image/nightsnack.jpg" width="200" alt="烤冷面">
-                <img src="../image/starbucks.jpg" width="200" alt="星巴克">
-                <img src="../image/xihuayuan.jpg" width="200" alt="西华园">
-            </div>
-        </div> 
-        <footer>
-            <p>© 2025 曾子墨的个人网站 | 好好学习，天天向上</p>
-        </footer>
-    </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>我的相册</title>
+  <link rel="stylesheet" href="../album.css">
+</head>
+<body>
+<nav class="top-nav" aria-label="主导航">
+  <a href="../index.html">返回首页</a><a href="about.html">关于我</a>
+  <a href="hobby.html">我的爱好</a><a href="photo.html" aria-current="page">我的相册</a>
+  <a href="myessay.html">我的随笔</a><a href="contact.html">联系我</a>
+</nav>
+<main class="album">
+  <header><span>PHOTO NOTES / 2025</span><h1>我的相册</h1><p>选一张照片查看原图。左右方向键可以翻页。</p></header>
+  <div class="tiles">
+    <a href="../image/avatar.jpg"><img src="../image/thumbs/avatar.webp" alt="我的头像"><span>01　我的头像</span></a>
+    <a href="../image/barbecue.jpg"><img src="../image/thumbs/barbecue.webp" alt="烧烤"><span>02　烧烤</span></a>
+    <a href="../image/copperpan.jpg"><img src="../image/thumbs/copperpan.webp" alt="铜锅"><span>03　铜锅</span></a>
+    <a href="../image/crab.jpg"><img src="../image/thumbs/crab.webp" loading="lazy" alt="大闸蟹"><span>04　大闸蟹</span></a>
+    <a href="../image/dessert.jpg"><img src="../image/thumbs/dessert.webp" loading="lazy" alt="甜点"><span>05　甜点</span></a>
+    <a href="../image/Dominant.jpg"><img src="../image/thumbs/Dominant.webp" loading="lazy" alt="达美乐"><span>06　达美乐</span></a>
+  </div>
+</main>
+<dialog aria-label="照片查看器">
+  <img id="full" alt="">
+  <div><button id="prev">上一张</button><span id="position" aria-live="polite"></span><button id="next">下一张</button><button id="close">关闭</button></div>
+</dialog>
+<script>
+  const links = [...document.querySelectorAll('.tiles a')];
+  const viewer = document.querySelector('dialog');
+  const image = document.querySelector('#full');
+  let index = 0;
+  function show(i) {
+    index = (i + links.length) % links.length;
+    const link = links[index];
+    image.src = link.href;
+    image.alt = link.querySelector('img').alt;
+    document.querySelector('#position').textContent = `${index+1}/${links.length} · ${image.alt}`;
+  }
+  if (viewer.showModal) links.forEach((link, i) => link.onclick = e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); show(i); viewer.showModal();
+  });
+  document.querySelector('#prev').onclick = () => show(index-1);
+  document.querySelector('#next').onclick = () => show(index+1);
+  document.querySelector('#close').onclick = () => viewer.close();
+  viewer.onkeydown = e => {
+    if (e.key === 'ArrowLeft') show(index-1);
+    if (e.key === 'ArrowRight') show(index+1);
+  };
+</script>
+</body>
 </html>
